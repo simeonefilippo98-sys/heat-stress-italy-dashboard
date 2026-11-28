@@ -1,13 +1,13 @@
 # Occupational Heat & Economic Exposure in Italy
 
-**Interactive research companion to *From climate hazard to economic exposure***
+**Interactive research companion to *Managing Occupational Heat Across Italian Local Economies***
 
 [![Live dashboard](https://img.shields.io/badge/live-dashboard-13233a?style=flat-square)](https://heat-stress-italy-dashboard.vercel.app)
-![Version](https://img.shields.io/badge/version-2.0.0-f97316?style=flat-square)
+![Version](https://img.shields.io/badge/version-2.1.0-f97316?style=flat-square)
 ![Climate](https://img.shields.io/badge/climate-EURO--CORDEX%20bias--corrected%20RCP8.5-c2410c?style=flat-square)
 ![Coverage](https://img.shields.io/badge/coverage-103%20provinces%20%C2%B7%20821%20ATECO5-0f766e?style=flat-square)
 
-> Simeone, F. (2026). *From climate hazard to economic exposure: occupational heat, productivity losses and adaptation across 103 harmonised Italian territorial units and 821 observed ATECO5 activities*. Working manuscript, August 2026.
+> Simeone, F. (2026). *Managing Occupational Heat Across Italian Local Economies: Economic Exposure and Adaptation Potential*. Chapter 7 of the doctoral thesis, revised November 2026.
 
 **Created and maintained by Filippo Simeone.**
 
@@ -49,17 +49,32 @@ Version 2.0 aligns the dashboard with the revised thesis chapter.
 
 Scope of the update:
 - **Recomputed on the corrected specification:** the explorer, sector profile, uncertainty and robustness views, Scenario Lab and Explore & compare.
-- **Climate hazard view:** it now shows corrected days above 27 °C only, because the other thresholds were not recomputed.
+- **Climate hazard view:** as in the thesis (Figure 7.1), the threshold diagnostics use the daily construct before bias adjustment; the page states that bias-adjusted exceedances are higher (P4 at 27 °C: about +51 days instead of +30.9).
 - **Adaptation explorer:** it stays on the uncorrected construct, as in the thesis, and the interface says so.
 
 The rebuild is scripted in `tools/build_corrected_spec.py`.
+
+## What changed in version 2.1
+
+Version 2.1 brings the dashboard to the depth of the revised Chapter 7, *Managing Occupational Heat Across Italian Local Economies: Economic Exposure and Adaptation Potential*. The new material:
+
+| View | What it shows | Key thesis result |
+|---|---|---|
+| **Model corrections** (new) | Effect of each correction on the national estimate, losses by climate chain, summer WBGT bias by chain, working-hour factor by WBGT bin | Corrections halve the P4 estimate (€28.65 → €13.41 bn) and cut the P1 coefficient of variation across chains from 0.96 to 0.09 |
+| **Uncertainty & robustness** | Bayesian calibration of the damage function on the 2018–2023 panel (κ), calibrated projection, variance decomposition over time, finite design, baseline and ensemble-weight sensitivities | Calibrated P4 loss €13.42 bn (90%: 3.77–27.27); damage-function calibration (40%) and working-hour exposure (37%) dominate P4 variance, the climate chain explains 12% |
+| **Emergence & incidence** (new) | Year of emergence by province, loss and income by income quintile, climate vs economic-structure (Shapley) decomposition | Median emergence 2043, all provinces by 2050; poorest quintile bears 27% of the loss with 19% of workers (concentration index −0.15) |
+| **Adaptation explorer** | Indoor heat-mitigating technologies (−20–30%, Caggese et al. 2025) on the corrected estimate | Only 6–9% of P4 loss avoided, because 69% of it occurs outdoors |
+| **National sector profile** | Concentration of loss across the 821 ATECO5 activities | 16 activities generate half of non-agricultural P4 loss |
+
+The data are built by `tools/build_thesis_extras.py` into `thesis_ch7.json` from the thesis re-run tables. Nothing is re-estimated in the browser except the κ density curves, which are re-drawn from the archived panel estimate and checked against the archived posterior means.
 
 ## Methods and skills demonstrated
 
 - **Climate risk modelling:** multi-model EURO-CORDEX ensemble, quantile-delta-mapping bias correction against ERA5-Land, data-quality checks on raw model output, WBGT heat-stress metrics, P1–P4 scenario periods.
 - **Exposure and impact translation:** ISO-style workability functions, metabolic work-intensity classes, activity-specific outdoor shares.
 - **Granular economic data:** 274,568 province × ATECO5 × period rows built on the ASIA business register, plus agriculture by province.
-- **Uncertainty and robustness:** model-chain dispersion (P05–P95) and alternative damage functions (NIOSH, Hothaps) and exposure assumptions.
+- **Uncertainty and robustness:** model-chain dispersion (P05–P95), alternative damage functions (NIOSH, Hothaps) and exposure assumptions, Bayesian calibration of the damage function and a Hawkins–Sutton variance decomposition over time.
+- **Distributional analysis:** concentration index of losses against provincial income, time of emergence and Shapley decomposition of climate vs economic structure.
 - **Scenario analysis:** shade, space cooling, exoskeleton and combined adaptation at different uptake levels.
 - **Reproducibility and validation:** deterministic payload build and an exact row-by-row source-to-payload check (`tools/`).
 - **Communication:** a bilingual interactive dashboard for researchers and policy users.
@@ -107,14 +122,15 @@ python tools/verify_compact_payload.py
 | `ATECO5_province_P1_P4_micro_results_part*.csv.gz` | Validated province × ATECO5 microdata (source of record) |
 | `micro_compact_v1.json.gz` | Compressed browser payload built from the source archives |
 | `robustness.json`, `province_intervals.json` | Corrected national robustness outputs and provincial P05–P95 ranges |
+| `thesis_ch7.json`, `thesis_ch7.js` | Revised Chapter 7 analyses (corrections, calibration, uncertainty over time, emergence, incidence, decomposition) |
 | `ensemble_*_adaptation*.csv` | Adaptation module outputs (uncorrected construct, relative potential) |
 | `economic_geography_103_simplified.geojson` | Boundaries of the 103 harmonised territorial units |
 | `tools/` | Corrected-specification rebuild, payload build and verification scripts |
 | `vendor/` | Pinned third-party libraries |
 
-## Role in *From climate hazard to economic exposure*
+## Role in *Managing Occupational Heat Across Italian Local Economies*
 
-This dashboard is not an ancillary illustration added after the analysis. It is the principal interactive dissemination and audit layer for *From climate hazard to economic exposure: occupational heat, productivity losses and adaptation across 103 harmonised Italian territorial units and 821 observed ATECO5 activities*. It exposes the same validated outputs used by the manuscript and its Supplementary Information, allowing readers to move from the national climate projections to territorial units, economic branches and observed five-digit ATECO activities without introducing new damage functions or interpolated model states.
+This dashboard is not an ancillary illustration added after the analysis. It is the principal interactive dissemination and audit layer for *Managing Occupational Heat Across Italian Local Economies: Economic Exposure and Adaptation Potential*. It exposes the same validated outputs used by the manuscript and its Supplementary Information, allowing readers to move from the national climate projections to territorial units, economic branches and observed five-digit ATECO activities without introducing new damage functions or interpolated model states.
 
 The research companion supports interactive exploration of:
 
@@ -141,7 +157,7 @@ Equivalent workers lost represent annual-equivalent productive capacity, not pre
 
 ## Economic and activity coverage
 
-The detailed selector contains **821 observed ATECO5 activities in the ASIA-based non-agricultural panel**. This is not the complete universe of official ATECO categories. Agriculture is incorporated separately as branch A because the project data architecture does not contain a conceptually comparable public province-by-ATECO5 source combining both employment and allocable value added at the required resolution. The dashboard therefore follows the same conservative rule as *From climate hazard to economic exposure*: preserve detailed activity information where it is observed and do not manufacture unsupported agricultural ATECO5 allocations.
+The detailed selector contains **821 observed ATECO5 activities in the ASIA-based non-agricultural panel**. This is not the complete universe of official ATECO categories. Agriculture is incorporated separately as branch A because the project data architecture does not contain a conceptually comparable public province-by-ATECO5 source combining both employment and allocable value added at the required resolution. The dashboard therefore follows the same conservative rule as *Managing Occupational Heat Across Italian Local Economies*: preserve detailed activity information where it is observed and do not manufacture unsupported agricultural ATECO5 allocations.
 
 ## Scientific provenance
 
@@ -169,10 +185,10 @@ Alternative NIOSH, Hothaps and low/high outdoor-share sensitivities are restrict
 
 For journal submission, the live dashboard should be cited together with a frozen release of this repository and the machine-readable data required to reproduce its views. The planned archived citation is:
 
-> Simeone, F. (2026). *From climate hazard to economic exposure: interactive research companion*. Version 2.0.0. Zenodo. DOI to be assigned.
+> Simeone, F. (2026). *Managing Occupational Heat Across Italian Local Economies: interactive research companion*. Version 2.1.0. Zenodo. DOI to be assigned.
 
 The archived release will constitute the version of record; the Vercel deployment will remain the interactive endpoint.
 
-## Relationship to *Unequal capacity to adapt*
+## Relationship to *Recognising Hidden Occupational Heat Impacts in Territorial Adaptation Assessment*
 
-*Unequal capacity to adapt: occupational heat, social vulnerability and territorial climate justice across 103 Italian provinces* develops the territorial climate-justice question using projected economic burden from *From climate hazard to economic exposure* as an input together with independent indicators of adaptive capacity and social vulnerability. It has its own analytical design and Supplementary Information. Adaptive-capacity, HOCV, OHJPI and climate-justice classifications are therefore deliberately excluded from this dashboard.
+The companion chapter (Chapter 8 of the thesis), *Recognising Hidden Occupational Heat Impacts in Territorial Adaptation Assessment: Evidence from Italy*, uses the provincial occupational-heat burden estimated here as an input, together with independent indicators of social vulnerability and adaptive capacity. It has its own design (HOCV, OHJPI, spatial cross-validation, multiverse analysis, conformal intervals, Monte Carlo random weighting and targeting efficiency) and is deliberately excluded from this dashboard.

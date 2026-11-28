@@ -1,11 +1,11 @@
 cff-version: 1.2.0
 message: "If you use this research companion, please cite the working paper and the dashboard."
-title: "From climate hazard to economic exposure: interactive research companion"
+title: "Managing Occupational Heat Across Italian Local Economies: interactive research companion"
 type: dataset
 authors:
   - family-names: Simeone
     given-names: Filippo
-version: 2.0.0
+version: 2.1.0
 date-released: 2026-11-28
 url: "https://heat-stress-italy-dashboard.vercel.app/"
 repository-code: "https://github.com/simeonefilippo98-sys/heat-stress-italy-dashboard"
@@ -14,5 +14,5 @@ preferred-citation:
   authors:
     - family-names: Simeone
       given-names: Filippo
-  title: "From climate hazard to economic exposure: occupational heat, productivity losses and adaptation across 103 harmonised Italian territorial units and 821 observed ATECO5 activities"
+  title: "Managing Occupational Heat Across Italian Local Economies: Economic Exposure and Adaptation Potential"
   year: 2026

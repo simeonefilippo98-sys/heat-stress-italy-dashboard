@@ -52,11 +52,12 @@
     "/paper1_rebrand.js",
     "/activity_semantics_fix.js",
     "/linked_chart_interactions.js",
+    "/thesis_ch7.js",
     "/scenario_lab_launcher.js",
   ];
   const load = src => new Promise((resolve, reject) => {
     const script = document.createElement("script");
-    script.src = `${src}?v=2.0.0`;
+    script.src = `${src}?v=2.1.0`;
     script.onload = resolve;
     script.onerror = () => reject(new Error(`Dashboard module failed to load: ${src}`));
     document.head.appendChild(script);

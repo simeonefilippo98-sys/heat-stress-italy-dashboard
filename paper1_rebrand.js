@@ -1,7 +1,7 @@
 (() => {
   const DASHBOARD_TITLE = "Occupational Heat & Economic Exposure in Italy";
-  const PAPER_TITLE = "From climate hazard to economic exposure: occupational heat, productivity losses and adaptation across 103 harmonised Italian territorial units and 821 observed ATECO5 activities";
-  const PAPER_SHORT_TITLE = "From climate hazard to economic exposure";
+  const PAPER_TITLE = "Managing Occupational Heat Across Italian Local Economies: Economic Exposure and Adaptation Potential";
+  const PAPER_SHORT_TITLE = "Managing Occupational Heat Across Italian Local Economies";
   const AUTHOR = "Filippo Simeone";
   const YEAR = "2026";
 
@@ -25,13 +25,13 @@
     const paperCitation = document.getElementById("paper-citation");
     if (paperCitation) {
       const box = paperCitation.querySelector(".citation-box") || paperCitation;
-      box.innerHTML = `<strong>Working-paper citation</strong><br>${AUTHOR} (${YEAR}). <em>${PAPER_TITLE}</em>. Working manuscript, August 2026.`;
+      box.innerHTML = `<strong>Thesis-chapter citation</strong><br>${AUTHOR} (${YEAR}). <em>${PAPER_TITLE}</em>. Chapter 7 of the doctoral thesis, revised November 2026.`;
     }
 
     const methods = document.getElementById("methods-citations");
     if (methods) {
       const hero = methods.querySelector(".methods-hero .card p");
-      if (hero) hero.innerHTML = `This dashboard is the <strong>primary interactive research companion</strong> to <em>${PAPER_TITLE}</em>, a ${YEAR} working paper by <strong>${AUTHOR}</strong>. It exposes the same validated analytical outputs used in the manuscript and its Supplementary Information.`;
+      if (hero) hero.innerHTML = `This dashboard is the <strong>primary interactive research companion</strong> to <em>${PAPER_TITLE}</em>, Chapter 7 of the ${YEAR} doctoral thesis by <strong>${AUTHOR}</strong>. It exposes the same validated analytical outputs used in the manuscript and its Supplementary Information.`;
     }
 
     document.querySelectorAll(".site-footer").forEach(footer => {

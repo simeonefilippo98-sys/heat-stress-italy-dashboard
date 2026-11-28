@@ -7,6 +7,12 @@
     const out = Object.assign({}, layout || {});
     out.font = Object.assign({ family: FAMILY, color: "#2b3646" }, out.font || {});
     out.hoverlabel = Object.assign({ font: { family: FAMILY } }, out.hoverlabel || {});
+    // Long chart titles overflow on phones: cap their size there.
+    if (window.innerWidth < 700 && out.title) {
+      const t = typeof out.title === "string" ? { text: out.title } : Object.assign({}, out.title);
+      t.font = Object.assign({}, t.font || {}, { size: Math.min((t.font && t.font.size) || 14, 11) });
+      out.title = t;
+    }
     return out;
   }
   // On phones a vertical colour bar eats half the map width: move map colour bars below the map.

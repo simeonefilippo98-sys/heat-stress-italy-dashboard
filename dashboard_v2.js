@@ -1,9 +1,9 @@
 (() => {
   "use strict";
 
-  const VERSION = "2.0.0";
+  const VERSION = "2.1.0";
   const UPDATED = "28 November 2026";
-  const PAPER_TITLE = "From climate hazard to economic exposure: occupational heat, productivity losses and adaptation across 103 harmonised Italian territorial units and 821 observed ATECO5 activities";
+  const PAPER_TITLE = "Managing Occupational Heat Across Italian Local Economies: Economic Exposure and Adaptation Potential";
   const PERIOD_SHORT = ["P1", "P2", "P3", "P4"];
   const PERIOD_DATES = ["2006–2025", "2026–2050", "2051–2075", "2076–2099"];
   const MAP_SCALE = [[0,"#fff7ec"],[.2,"#fee8c8"],[.4,"#fdbb84"],[.6,"#fc8d59"],[.8,"#e34a33"],[1,"#b30000"]];
@@ -68,7 +68,7 @@
     "At a glance":"In sintesi", "Sector / ATECO5 explorer":"Settori / ATECO5", "National sector profile":"Profilo settoriale nazionale",
     "Adaptation explorer":"Esplora adattamento", "Uncertainty & robustness":"Incertezza e robustezza", "Scenario Lab":"Laboratorio scenari",
     "Methods & citations":"Metodi e citazioni", "Climate hazard":"Pericolo climatico", "Workforce composition":"Composizione occupazionale",
-    "Explore & compare":"Esplora e confronta", "Data notes":"Note sui dati"
+    "Explore & compare":"Esplora e confronta", "Data notes":"Note sui dati", "Model corrections":"Correzioni del modello", "Emergence & incidence":"Emersione e incidenza"
   };
   const labelTranslations = {
     "Climate period":"Periodo climatico", "Adaptation state":"Stato di adattamento", "Map outcome":"Risultato in mappa",
@@ -359,7 +359,7 @@
     });
     document.querySelectorAll(".expand-map-btn").forEach(button=>setText(button,button.getAttribute("aria-expanded")==="true"?t("close"):t("expand")));
     const header=document.querySelector("main.shell > header");
-    if(header){const h1=header.querySelector("h1"),p=header.querySelector("p");if(language==="it"){setText(h1,"Caldo occupazionale ed esposizione economica in Italia");setText(p,"Companion interattivo di “From climate hazard to economic exposure” · 103 unità territoriali italiane armonizzate · 821 attività ATECO5 osservate + agricoltura aggregata · P1–P4 · adattamento e incertezza");}else{setText(h1,"Occupational Heat & Economic Exposure in Italy");setText(p,"Interactive companion to “From climate hazard to economic exposure” · 103 harmonised Italian territorial units · 821 observed ATECO5 activities + agriculture aggregate · P1–P4 · adaptation & uncertainty");}}
+    if(header){const h1=header.querySelector("h1"),p=header.querySelector("p");if(language==="it"){setText(h1,"Caldo occupazionale ed esposizione economica in Italia");setText(p,"Companion interattivo di “Managing Occupational Heat Across Italian Local Economies” · 103 unità territoriali italiane armonizzate · 821 attività ATECO5 osservate + agricoltura aggregata · P1–P4 · adattamento e incertezza");}else{setText(h1,"Occupational Heat & Economic Exposure in Italy");setText(p,"Interactive companion to “Managing Occupational Heat Across Italian Local Economies” · 103 harmonised Italian territorial units · 821 observed ATECO5 activities + agriculture aggregate · P1–P4 · adaptation & uncertainty");}}
   }
 
   function enhanceFooter() {
