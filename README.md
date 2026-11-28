@@ -3,8 +3,8 @@
 **Interactive research companion to *From climate hazard to economic exposure***
 
 [![Live dashboard](https://img.shields.io/badge/live-dashboard-13233a?style=flat-square)](https://heat-stress-italy-dashboard.vercel.app)
-![Version](https://img.shields.io/badge/version-1.4.0-f97316?style=flat-square)
-![Climate](https://img.shields.io/badge/climate-EURO--CORDEX%20RCP8.5-c2410c?style=flat-square)
+![Version](https://img.shields.io/badge/version-2.0.0-f97316?style=flat-square)
+![Climate](https://img.shields.io/badge/climate-EURO--CORDEX%20bias--corrected%20RCP8.5-c2410c?style=flat-square)
 ![Coverage](https://img.shields.io/badge/coverage-103%20provinces%20%C2%B7%20821%20ATECO5-0f766e?style=flat-square)
 
 > Simeone, F. (2026). *From climate hazard to economic exposure: occupational heat, productivity losses and adaptation across 103 harmonised Italian territorial units and 821 observed ATECO5 activities*. Working manuscript, August 2026.
@@ -21,25 +21,44 @@ Rising heat lowers how much work people can safely do, especially in outdoor and
 
 The pipeline runs from climate hazard to economic incidence:
 
-**EURO-CORDEX climate chains → WBGT heat stress → workability by work intensity → indoor/outdoor exposure → value added and workers → adaptation scenarios**
+**EURO-CORDEX climate chains → bias correction (QDM, ERA5-Land) → WBGT heat stress → workability over working hours → indoor/outdoor exposure → value added and workers → adaptation scenarios**
 
-Headline results for the far-future period (P4, 2076–2099, no adaptation, ten-chain ensemble mean):
+Headline results for the far-future period (P4, 2076–2099, no adaptation, ten-chain ensemble mean, corrected central specification):
 
-| Indicator | Value |
-|---|---|
-| Value-added exposure | **€28.65 bn** per year |
-| Value-added loss intensity | **1.75%** of baseline value added |
-| Annual-equivalent workers lost | **407,877** |
-| Worker-loss intensity | **2.24%** |
-| Combined adaptation, 50% / 75% uptake | reduces P4 value-added exposure by **28.3% / 41.5%** |
+| Indicator | Value | Uncorrected daily construct (v1.x) |
+|---|---|---|
+| Value-added exposure | **€13.41 bn** per year (P05–P95 across chains: €9.27–18.99 bn) | €28.65 bn |
+| Value-added loss intensity | **0.82%** of baseline value added | 1.75% |
+| Annual-equivalent workers lost | **201,649** | 407,877 |
+| Worker-loss intensity | **1.11%** | 2.24% |
+| Disagreement across climate chains in P1 (coefficient of variation) | **0.09** | 0.96 |
 
-Monetary and employment outcomes use the fixed 2018–2023 economic baseline. They are first-order accounting exposures, not GDP forecasts (see *Interpretation* below).
+- **Who is hit:** agriculture (6.8% of its value added) and construction (4.2%) have the highest loss intensity; construction is the largest contributor to the national total (26%).
+- **Adaptation:** in the adaptation module (computed on the uncorrected construct and read as relative potential), the combined package avoids 28.3% of P4 value-added exposure at 50% uptake and 41.5% at 75%. On the corrected estimate, indoor heat-mitigating technologies (−20–30%) cut P4 loss by only 6–9%, because 69% of the loss occurs outdoors.
+
+Monetary and employment outcomes use the fixed 2018–2023 economic baseline. They are first-order accounting exposures, not GDP forecasts.
+
+## What changed in version 2.0
+
+Version 2.0 aligns the dashboard with the revised thesis chapter.
+
+1. **Bias correction.** Daily CORDEX WBGT is corrected against ERA5-Land 2018–2023 on the same grid cell with additive quantile delta mapping (Cannon et al., 2015). All ten chains were too cool in summer, by +0.3 to +2.7 °C.
+2. **Data-quality fix.** In the three CLMcom-CCLM chains the surface-pressure field was stored with reversed byte order, which produced random humidity. The field is recovered by swapping the bytes.
+3. **Working-hour exposure.** Losses are evaluated over working hours (08–12 and 13–17) instead of applying the daily maximum to the whole shift.
+4. **What did not change:** economic baseline, damage functions, outdoor shares and the province × ATECO5 structure.
+
+Scope of the update:
+- **Recomputed on the corrected specification:** the explorer, sector profile, uncertainty and robustness views, Scenario Lab and Explore & compare.
+- **Climate hazard view:** it now shows corrected days above 27 °C only, because the other thresholds were not recomputed.
+- **Adaptation explorer:** it stays on the uncorrected construct, as in the thesis, and the interface says so.
+
+The rebuild is scripted in `tools/build_corrected_spec.py`.
 
 ## Methods and skills demonstrated
 
-- **Climate risk modelling:** multi-model EURO-CORDEX ensemble, WBGT heat-stress metrics, P1–P4 scenario periods.
+- **Climate risk modelling:** multi-model EURO-CORDEX ensemble, quantile-delta-mapping bias correction against ERA5-Land, data-quality checks on raw model output, WBGT heat-stress metrics, P1–P4 scenario periods.
 - **Exposure and impact translation:** ISO-style workability functions, metabolic work-intensity classes, activity-specific outdoor shares.
-- **Granular economic data:** 274,568 province × ATECO5 × period rows built on the ASIA business register.
+- **Granular economic data:** 274,568 province × ATECO5 × period rows built on the ASIA business register, plus agriculture by province.
 - **Uncertainty and robustness:** model-chain dispersion (P05–P95) and alternative damage functions (NIOSH, Hothaps) and exposure assumptions.
 - **Scenario analysis:** shade, space cooling, exoskeleton and combined adaptation at different uptake levels.
 - **Reproducibility and validation:** deterministic payload build and an exact row-by-row source-to-payload check (`tools/`).
@@ -71,6 +90,14 @@ To check that the browser payload reproduces every validated source row:
 python tools/verify_compact_payload.py
 ```
 
+To rebuild the data from the thesis re-run outputs (corrected central specification):
+
+```bash
+python tools/build_corrected_spec.py \n  --detailed <re-run>/detailed_sector/detailed_MAIN_ISO_MAIN_EXPOSURE_mean_2018_2023.csv.gz \n  --national <re-run>/ensemble/ensemble_national_economic_losses.csv
+python tools/build_compact_payload.py
+python tools/verify_compact_payload.py
+```
+
 ## Repository structure
 
 | Path | Content |
@@ -79,9 +106,10 @@ python tools/verify_compact_payload.py
 | `web_app.js`, `dashboard_v2.js` and other `*.js` modules | Dashboard views (overview, explorer, adaptation, uncertainty, Scenario Lab, methods) |
 | `ATECO5_province_P1_P4_micro_results_part*.csv.gz` | Validated province × ATECO5 microdata (source of record) |
 | `micro_compact_v1.json.gz` | Compressed browser payload built from the source archives |
-| `ensemble_*.csv`, `robustness.json` | National and provincial ensemble, adaptation and robustness outputs |
+| `robustness.json`, `province_intervals.json` | Corrected national robustness outputs and provincial P05–P95 ranges |
+| `ensemble_*_adaptation*.csv` | Adaptation module outputs (uncorrected construct, relative potential) |
 | `economic_geography_103_simplified.geojson` | Boundaries of the 103 harmonised territorial units |
-| `tools/` | Payload build and verification scripts |
+| `tools/` | Corrected-specification rebuild, payload build and verification scripts |
 | `vendor/` | Pinned third-party libraries |
 
 ## Role in *From climate hazard to economic exposure*
@@ -107,7 +135,7 @@ Version 1.1 adds a national **At a glance** entry point, P1–P4 headline indica
 
 Version 1.2 improves delivery reliability without changing the scientific model or its outputs. The browser now downloads one codebook-compressed microdata payload (about 18 MB instead of two archives totalling about 36 MB), reconstructs the same 274,568 analytical rows locally, loads Plotly and Papa Parse from repository-pinned copies, retries transient requests and provides an explicit recovery action if loading fails. A deterministic build script in `tools/build_compact_payload.py` regenerates the transport payload from the two validated source archives. Version 1.3 adds deterministic module loading, removes duplicate chart redraws, corrects mobile Plotly resizing, introduces an accessible mobile view selector and ARIA tab navigation, and makes the exact 274,568-row source-to-payload validation visible in the interface.
 
-Version 1.4 is a presentation-only update: a new visual theme (`theme.css`, Inter typeface, heat-scale accents, segmented navigation and refined KPI tiles), a shared Plotly typeface (`plot_theme.js`) and horizontal map colour bars on phones. Data, model outputs and validation are unchanged.
+Version 1.4 is a presentation-only update: a new visual theme (`theme.css`, Inter typeface, heat-scale accents, segmented navigation and refined KPI tiles), a shared Plotly typeface (`plot_theme.js`) and horizontal map colour bars on phones. Data, model outputs and validation are unchanged. Version 2.0 replaces the model outputs with the corrected central specification of the revised thesis (see *What changed in version 2.0* above).
 
 Equivalent workers lost represent annual-equivalent productive capacity, not predicted layoffs. Value-added losses are first-order accounting exposures, not causal GDP, welfare or general-equilibrium forecasts.
 
@@ -141,7 +169,7 @@ Alternative NIOSH, Hothaps and low/high outdoor-share sensitivities are restrict
 
 For journal submission, the live dashboard should be cited together with a frozen release of this repository and the machine-readable data required to reproduce its views. The planned archived citation is:
 
-> Simeone, F. (2026). *From climate hazard to economic exposure: interactive research companion*. Version 1.4.0. Zenodo. DOI to be assigned.
+> Simeone, F. (2026). *From climate hazard to economic exposure: interactive research companion*. Version 2.0.0. Zenodo. DOI to be assigned.
 
 The archived release will constitute the version of record; the Vercel deployment will remain the interactive endpoint.
 

@@ -7,7 +7,7 @@
   ];
   const load = src => new Promise((resolve, reject) => {
     const s = document.createElement("script");
-    s.src = src;
+    s.src = `${src}?v=2.0.0`;
     s.onload = resolve;
     s.onerror = () => reject(new Error(`Explore & Compare module failed: ${src}`));
     document.head.appendChild(s);

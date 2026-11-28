@@ -159,69 +159,33 @@ function decodeCompactPayload(payload) {
       r:String(province[0]),pn:provinceName(province[1]),s:String(activity[0]),sd:activity[1],b:String(branch[0]),bd:branch[1],
       wi:intensities[row[4]],o:num(row[5]),p:period[0],pl:period[1],va:num(row[6]),n:num(row[7]),lo:num(row[8]),
       l0:num(row[9]),w0:num(row[10]),l50:num(row[11]),w50:num(row[12]),a50:num(row[13]),
-      l75:num(row[14]),w75:num(row[15]),a75:num(row[16]),level:"ATECO5",
+      l75:num(row[14]),w75:num(row[15]),a75:num(row[16]),level:String(branch[0])==="A"?"VA_BRANCH":"ATECO5",
     };
   });
-}
-
-function synthesizeAgriculture(nonAgRows) {
-  const g = new Map();
-  for (const x of nonAgRows) {
-    const key = `${x.p}|||${x.r}`;
-    if (!g.has(key)) g.set(key,{p:x.p,pl:x.pl,r:x.r,pn:x.pn,w0:0,l0:0,w50:0,l50:0,w75:0,l75:0,los:0,lon:0});
-    const y = g.get(key);
-    y.w0 += x.w0; y.l0 += x.l0;
-    y.w50 += x.w50; y.l50 += x.l50;
-    y.w75 += x.w75; y.l75 += x.l75;
-    if (x.wi === "heavy_physical" && Number.isFinite(x.lo)) {y.los += x.lo; y.lon += 1;}
-  }
-
-  const total50 = new Map(), total75 = new Map();
-  for (const x of adaptProv) {
-    if (x.measure !== "combined") continue;
-    const key = `${x.period_id}|||${String(x.REF_AREA)}`, u = num(x.uptake);
-    if (Math.abs(u-.5)<1e-9) total50.set(key,x);
-    if (Math.abs(u-.75)<1e-9) total75.set(key,x);
-  }
-
-  const ag = [];
-  for (const [key,y] of g.entries()) {
-    const t50=total50.get(key), t75=total75.get(key);
-    if (!t50 || !t75 || !y.lon) continue;
-    const lossOutdoorHeavy=y.los/y.lon;
-    if (!(lossOutdoorHeavy>0)) continue;
-    const w0=clamp0(num(t50.noadapt_workers_lost_mean)-y.w0);
-    const l0=clamp0(num(t50.noadapt_VA_loss_EUR_mean)-y.l0);
-    const w50=clamp0(num(t50.adapted_workers_lost_mean)-y.w50);
-    const l50=clamp0(num(t50.adapted_VA_loss_EUR_mean)-y.l50);
-    const w75=clamp0(num(t75.adapted_workers_lost_mean)-y.w75);
-    const l75=clamp0(num(t75.adapted_VA_loss_EUR_mean)-y.l75);
-    ag.push({
-      r:y.r,pn:y.pn,s:"A-AGG",sd:"Agriculture, forestry and fishing",b:"A",bd:"Agriculture, forestry and fishing",
-      wi:"heavy_physical",o:1,p:y.p,pl:y.pl,va:l0/lossOutdoorHeavy,n:w0/lossOutdoorHeavy,lo:lossOutdoorHeavy,
-      l0,w0,l50,w50,a50:clamp0(l0-l50),l75,w75,a75:clamp0(l0-l75),level:"VA_BRANCH",
-    });
-  }
-  return ag;
 }
 
 async function loadAll() {
   setLoadingStage("Loading geography, adaptation and uncertainty data…",10);
   const [payload,g,ap,an,ai,rob] = await Promise.all([
-    ungzipJson("/micro_compact_v1.json.gz"),
-    json("/economic_geography_103_simplified.geojson"),
-    text("/ensemble_province_adaptation_losses.csv"),
-    text("/ensemble_national_adaptation_losses.csv"),
-    text("/ensemble_national_intensity_adaptation.csv"),
-    json("/robustness.json"),
+    ungzipJson("/micro_compact_v1.json.gz?v=2.0.0"),
+    json("/economic_geography_103_simplified.geojson?v=2.0.0"),
+    text("/ensemble_province_adaptation_losses.csv?v=2.0.0"),
+    text("/ensemble_national_adaptation_losses.csv?v=2.0.0"),
+    text("/ensemble_national_intensity_adaptation.csv?v=2.0.0"),
+    json("/robustness.json?v=2.0.0"),
+    json("/province_intervals.json?v=2.0.0").then(x=>{window.provIntervals=x;}).catch(()=>{window.provIntervals=[];}),
   ]);
-  setLoadingStage("Reconstructing 274,568 validated analytical rows…",68);
+  setLoadingStage("Reconstructing 274,980 validated analytical rows…",68);
   await nextFrame();
-  const nonAg = decodeCompactPayload(payload);
-  setLoadingStage("Reconciling whole-economy coverage…",82);
-  await nextFrame();
+  // v2.0: agriculture (branch A) ships in the payload from the corrected re-run; it is no longer
+  // reconciled from the adaptation totals, which remain on the uncorrected construct.
+  // Companion tables first: other modules start rendering as soon as micro is non-empty.
   geo=g; adaptProv=parseCsvString(ap); adaptNat=parseCsvString(an); adaptInt=parseCsvString(ai); robustness=rob;
-  micro=nonAg.concat(synthesizeAgriculture(nonAg));
+  const decoded = decodeCompactPayload(payload);
+  const nonAg = decoded.filter(x=>x.level==="ATECO5");
+  setLoadingStage("Preparing whole-economy coverage…",82);
+  await nextFrame();
+  micro = decoded;
 
   const p4=micro.filter(x=>x.p==="P4_COMMON_2076_2099");
   console.info("Dashboard coverage",{

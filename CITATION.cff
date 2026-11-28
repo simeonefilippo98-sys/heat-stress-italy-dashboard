@@ -5,7 +5,7 @@ type: dataset
 authors:
   - family-names: Simeone
     given-names: Filippo
-version: 1.4.0
+version: 2.0.0
 date-released: 2026-11-28
 url: "https://heat-stress-italy-dashboard.vercel.app/"
 repository-code: "https://github.com/simeonefilippo98-sys/heat-stress-italy-dashboard"

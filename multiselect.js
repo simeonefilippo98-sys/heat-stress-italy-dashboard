@@ -133,7 +133,7 @@
 
 (() => {
   const script = document.createElement("script");
-  script.src = "/explore_compare_loader.js";
+  script.src = "/explore_compare_loader.js?v=2.0.0";
   script.async = true;
   document.head.appendChild(script);
 })();

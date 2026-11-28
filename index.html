@@ -12,12 +12,12 @@
   <meta property="og:url" content="https://heat-stress-italy-dashboard.vercel.app/" />
   <meta name="theme-color" content="#13233a" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-  <link rel="preload" href="/micro_compact_v1.json.gz" as="fetch" type="application/gzip" />
+  <link rel="preload" href="/micro_compact_v1.json.gz?v=2.0.0" as="fetch" type="application/gzip" crossorigin />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" />
   <link rel="stylesheet" href="/styles.css?v=1.3.0" />
-  <link rel="stylesheet" href="/theme.css?v=1.4.0" />
+  <link rel="stylesheet" href="/theme.css?v=2.0.0" />
   <script defer src="/vendor/plotly-2.35.2.min.js"></script>
   <script defer src="/plot_theme.js?v=1.4.0"></script>
   <script defer src="/vendor/papaparse-5.4.1.min.js"></script>
@@ -57,9 +57,7 @@
       <div class="filters card">
         <label>Climate period<select id="period"></select></label>
         <label>Adaptation state<select id="scenario">
-          <option value="0">No adaptation</option>
-          <option value="50">Combined · 50% uptake</option>
-          <option value="75">Combined · 75% uptake</option>
+          <option value="0">No adaptation · corrected estimate</option>
         </select></label>
         <label>Map outcome<select id="metric">
           <option value="va_eur">Value-added loss (€ million)</option>
@@ -119,9 +117,7 @@
       <div class="filters card">
         <label>Climate period<select id="s-period"></select></label>
         <label>Adaptation state<select id="s-scenario">
-          <option value="0">No adaptation</option>
-          <option value="50">Combined · 50% uptake</option>
-          <option value="75">Combined · 75% uptake</option>
+          <option value="0">No adaptation · corrected estimate</option>
         </select></label>
       </div>
       <div class="card prose compact">
@@ -197,6 +193,10 @@
           </article>
         </div>
       </div>
+      <div class="interpretation-strip adapt-version-note" role="note">
+        <strong>Uncorrected construct:</strong>
+        <span>as in the thesis, the adaptation module was computed on the uncorrected daily construct (P4 no-adaptation loss €28.65 bn). Read the percentages as the relative technical potential of each measure; euro values here are not comparable with the corrected central estimate (€13.41 bn) shown in the other views.</span>
+      </div>
       <div class="card prose compact">
         <p>Province exclusions selected in the Sector / ATECO5 explorer are also applied here, so spatial comparisons remain consistent.</p>
       </div>
@@ -238,7 +238,8 @@
         <h2>Interpretation</h2>
         <p>The dashboard visualises modelled annual-equivalent labour-capacity and value-added exposure. Equivalent workers lost are full-time-equivalent productive capacity, not predicted layoffs. Value-added losses are first-order accounting quantities, not causal or general-equilibrium GDP forecasts.</p>
         <p>The sector explorer contains all 821 observed non-agricultural ATECO5 activities. Agriculture, forestry and fishing is retained as a separate branch-A aggregate, consistent with the core economic model, where agriculture is not forced into the ATECO5 mapping. In the main specification it is classified as heavy physical work with full outdoor exposure.</p>
-        <p>The agriculture rows shown here are reconciled from the whole-economy province totals and the complete non-agricultural ATECO5 microdata, so the “All branches” view reproduces the full-economy national totals rather than the non-agricultural subtotal.</p>
+        <p>Agriculture is taken directly from the corrected re-run as one aggregate row per province and period, so the “All branches” view reproduces the full-economy national totals rather than the non-agricultural subtotal.</p>
+        <p><strong>Version 2.0 (corrected central estimate).</strong> Climate inputs are bias-corrected against ERA5-Land 2018–2023 with quantile delta mapping, the surface-pressure byte-order error in the three CLMcom-CCLM chains is fixed, and losses are evaluated over working hours. P4 value-added exposure is €13.41 bn (0.82%) and 201,649 worker-equivalents, compared with €28.65 bn and 407,877 in the uncorrected daily construct of version 1.x. The adaptation explorer still uses the uncorrected construct, as in the thesis, and the climate-hazard view shows the 27 °C threshold only.</p>
         <p><strong>Province exclusions are visual only.</strong> They affect the province map, ranking and visible table, but do not change the national KPI totals or the P1–P4 trajectory. This avoids turning a display choice into a change in the underlying national estimate.</p>
         <p><strong>Colour scaling.</strong> Adaptive mode clips the displayed colour range to the 5th–95th percentiles of visible province values to reduce domination by outliers. Visible-range mode uses the minimum and maximum among visible provinces. Fixed mode uses one common range across P1–P4 under the current sector/exposure filters to support direct temporal comparison.</p>
         <p>The uncertainty view reports model-chain dispersion and methodological sensitivity. These ranges should not be interpreted as statistical confidence intervals.</p>
@@ -247,9 +248,9 @@
       </div>
     </section>
   </main>
-  <script defer src="/colors_fix.js?v=1.3.0"></script>
-  <script defer src="/web_app.js?v=1.3.0"></script>
+  <script defer src="/colors_fix.js?v=2.0.0"></script>
+  <script defer src="/web_app.js?v=2.0.0"></script>
   <script defer src="/workforce.js"></script>
-  <script defer src="/dashboard_v2.js?v=1.4.0"></script>
+  <script defer src="/dashboard_v2.js?v=2.0.0"></script>
 </body>
 </html>

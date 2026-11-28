@@ -33,7 +33,9 @@ body .validation-pill{border-radius:999px}
 body nav.tabs{gap:4px;padding:5px;margin:16px 0 14px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow-sm)}
 body nav.tabs .tab{border:0;background:transparent;color:#3d4a5c;padding:9px 13px;border-radius:10px;font:600 13px/1.2 var(--font);transition:background .15s,color .15s}
 body nav.tabs .tab:hover{background:var(--soft);color:var(--ink)}
-body nav.tabs .tab.active,body nav.tabs .tab[aria-current="page"]{background:var(--accent);color:#fff;box-shadow:0 2px 8px -2px rgba(19,35,58,.45)}
+body nav.tabs .tab.active{background:var(--accent);color:#fff;box-shadow:0 2px 8px -2px rgba(19,35,58,.45)}
+
+body nav.tabs .tab[aria-current="page"]:not(.active){background:transparent;color:#3d4a5c;box-shadow:none}
 
 /* Interpretation warning */
 body .interpretation-strip{border:1px solid #f5d0a9;background:linear-gradient(90deg,#fff7ed,#fffbf5);color:#6b3a12;border-radius:12px}

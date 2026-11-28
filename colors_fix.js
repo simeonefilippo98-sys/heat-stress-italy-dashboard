@@ -56,7 +56,7 @@
   ];
   const load = src => new Promise((resolve, reject) => {
     const script = document.createElement("script");
-    script.src = `${src}?v=1.3.0`;
+    script.src = `${src}?v=2.0.0`;
     script.onload = resolve;
     script.onerror = () => reject(new Error(`Dashboard module failed to load: ${src}`));
     document.head.appendChild(script);

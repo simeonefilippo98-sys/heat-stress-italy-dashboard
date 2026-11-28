@@ -6,7 +6,7 @@
   const TAB_ID = 'scenario-lab-light-tab';
 
   function activatePlaceholder() {
-    document.querySelectorAll('.tab').forEach(x => x.classList.toggle('active', x.id === TAB_ID));
+    document.querySelectorAll('.tab').forEach(x => x.classList.toggle('active', x.dataset.view === 'scenario-lab-light'));
     document.querySelectorAll('.view').forEach(x => x.classList.add('hidden'));
     let sec = document.getElementById('scenario-lab-light-loading');
     if (!sec) {
@@ -34,12 +34,13 @@
     STATE.pending = openState;
     activatePlaceholder();
     const s = document.createElement('script');
-    s.src = '/scenario_lab_light.js';
+    s.src = '/scenario_lab_light.js?v=2.0.0';
     s.async = true;
     s.onload = () => {
       STATE.loading = false;
       STATE.loaded = true;
-      const stillActive = document.getElementById(TAB_ID)?.classList.contains("active");
+      // dashboard_v2 renames tab ids for ARIA, so find the tab by its view instead of its original id
+      const stillActive = document.querySelector('.tab[data-view="scenario-lab-light"]')?.classList.contains("active");
       if (window.SLLight && stillActive) window.SLLight.activate(STATE.pending);
       STATE.pending = null;
     };
@@ -52,7 +53,7 @@
   }
 
   function injectTab() {
-    if (document.getElementById(TAB_ID)) return;
+    if (document.getElementById(TAB_ID) || document.querySelector('.tab[data-view="scenario-lab-light"]')) return;
     const nav = document.querySelector('nav.tabs') || document.querySelector('.tabs');
     if (!nav) return;
     const btn = document.createElement('button');
@@ -67,7 +68,7 @@
 
   window.SLLauncher = {
     open: (state=null) => loadModule(state),
-    openProvince: (provinceId) => loadModule({type:'province', id:String(provinceId), preset:'adapt50'})
+    openProvince: (provinceId) => loadModule({type:'province', id:String(provinceId), preset:'climate'})
   };
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', injectTab, {once:true});
