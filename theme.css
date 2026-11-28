@@ -1,0 +1,103 @@
+/* Visual theme layer (v1.4). Presentation only: no layout logic, data or model output depends on this file.
+   Loaded after styles.css; selectors are prefixed with `body` so they also win over styles injected at runtime by modules. */
+
+:root{
+  --bg:#f3f5f8;--card:#fff;--ink:#0f1b2d;--muted:#5b6678;--line:#e3e7ee;--soft:#f7f9fb;
+  --accent:#13233a;--accent-2:#1f3a5a;
+  --heat-1:#fdba74;--heat-2:#f97316;--heat-3:#c2410c;--heat-4:#7c2d12;
+  --teal:#0f766e;
+  --radius:16px;--radius-sm:10px;
+  --shadow-sm:0 1px 2px rgba(15,27,45,.05);
+  --shadow:0 1px 2px rgba(15,27,45,.04),0 6px 20px -8px rgba(15,27,45,.12);
+  --font:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+
+body{font-family:var(--font);font-feature-settings:"cv11","ss01";-webkit-font-smoothing:antialiased;background:
+  radial-gradient(1200px 380px at 85% -120px,rgba(249,115,22,.10),transparent 70%),
+  radial-gradient(900px 320px at 0% -80px,rgba(31,58,90,.08),transparent 70%),var(--bg);background-attachment:fixed}
+body .shell{padding-top:32px}
+
+/* Header */
+body main.shell>header{position:relative;padding:4px 0 6px 20px;margin-bottom:6px}
+body main.shell>header:before{content:"";position:absolute;left:0;top:6px;bottom:10px;width:5px;border-radius:5px;background:linear-gradient(180deg,var(--heat-1),var(--heat-2) 45%,var(--heat-4))}
+body header .eyebrow{display:inline-block;margin-bottom:8px;color:var(--heat-3);font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+body header h1{font-size:clamp(26px,3vw,38px);font-weight:800;letter-spacing:-.025em;line-height:1.08;margin:0 0 10px}
+body header>p{max-width:980px;font-size:14px;line-height:1.55;color:var(--muted)}
+
+/* Header tools and pills */
+body .tool-btn,body .meta-pill{border-radius:999px;border-color:var(--line);background:#fff;box-shadow:var(--shadow-sm);transition:background .15s,border-color .15s}
+body .tool-btn:hover{border-color:#b8c2d1;background:var(--soft)}
+body .validation-pill{border-radius:999px}
+
+/* Primary navigation: one segmented bar */
+body nav.tabs{gap:4px;padding:5px;margin:16px 0 14px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow-sm)}
+body nav.tabs .tab{border:0;background:transparent;color:#3d4a5c;padding:9px 13px;border-radius:10px;font:600 13px/1.2 var(--font);transition:background .15s,color .15s}
+body nav.tabs .tab:hover{background:var(--soft);color:var(--ink)}
+body nav.tabs .tab.active,body nav.tabs .tab[aria-current="page"]{background:var(--accent);color:#fff;box-shadow:0 2px 8px -2px rgba(19,35,58,.45)}
+
+/* Interpretation warning */
+body .interpretation-strip{border:1px solid #f5d0a9;background:linear-gradient(90deg,#fff7ed,#fffbf5);color:#6b3a12;border-radius:12px}
+
+/* Cards */
+body .card{border-color:var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px}
+body .card h3,body .card-head h3,body .overview-card-title h3{font-size:16px;font-weight:700;letter-spacing:-.01em}
+body .prose.compact{background:var(--soft);box-shadow:none}
+
+/* Hero */
+body .overview-hero{padding:38px 40px;background:
+  radial-gradient(520px 300px at 92% 110%,rgba(249,115,22,.55),transparent 70%),
+  radial-gradient(420px 260px at 70% -30%,rgba(253,186,116,.22),transparent 70%),
+  linear-gradient(135deg,#0d1a2c 0%,#13233a 45%,#1f3a5a 100%);box-shadow:0 18px 40px -18px rgba(13,26,44,.6)}
+body .overview-hero:after{background:rgba(255,255,255,.05)}
+body .overview-hero h2{font-size:clamp(26px,2.6vw,36px);font-weight:800;letter-spacing:-.025em}
+body .overview-hero p{color:#d5deea;font-size:15px}
+body .overview-actions .btn{box-shadow:0 4px 14px -4px rgba(0,0,0,.35)}
+
+/* KPI tiles */
+body .kpi,body .overview-kpi,body .xp-kpi,body .sll-kpi{border-radius:var(--radius);border-color:var(--line);box-shadow:var(--shadow);padding:18px 18px 16px}
+body .overview-kpi:before{width:100%;height:4px;bottom:auto;background:linear-gradient(90deg,var(--kpi-accent,var(--heat-2)),transparent)}
+body .kpi span,body .overview-kpi span,body .xp-kpi span,body .sll-kpi span{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+body .kpi strong,body .overview-kpi strong,body .xp-kpi strong,body .sll-kpi strong{font-size:28px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:var(--ink)}
+
+/* Controls */
+body .filters select,body .map-controls select,body .xp-toolbar select,body .xp-toolbar input,body .sll-toolbar select,body .activity-search{border-color:#d6dce5;border-radius:var(--radius-sm);transition:border-color .15s,box-shadow .15s}
+body select:hover,body .activity-search:hover{border-color:#b8c2d1}
+body select:focus,body .activity-search:focus{border-color:var(--accent-2);box-shadow:0 0 0 3px rgba(31,58,90,.14);outline:none}
+body .filters label,body .map-controls label{font-weight:600}
+body .btn{border-radius:var(--radius-sm);transition:transform .12s,box-shadow .15s,background .15s}
+body .btn:hover{background:var(--accent-2);box-shadow:0 4px 12px -4px rgba(19,35,58,.5)}
+body .btn:active{transform:translateY(1px)}
+body .btn.secondary:hover{background:#e6ebf1;box-shadow:none}
+body .period-pill.active{background:var(--accent);border-color:var(--accent)}
+body .xp-subtab.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+
+/* Method pipeline and takeaways */
+body .pipeline-step{border-radius:14px;transition:border-color .15s,box-shadow .15s}
+body .pipeline-step:hover{border-color:#f4b47c;box-shadow:0 6px 18px -10px rgba(194,65,12,.45)}
+body .pipeline-icon{background:linear-gradient(135deg,#fff1e6,#ffe0c7);color:var(--heat-3)}
+body .takeaway{border-radius:14px}
+body .takeaway strong{letter-spacing:-.015em}
+
+/* Tables */
+body table{font-variant-numeric:tabular-nums}
+body thead th{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);background:var(--soft);border-bottom:1px solid #d6dce5}
+body th:first-child,body td:first-child{background:inherit}
+body thead th:first-child{background:var(--soft)}
+body tbody tr:nth-child(even){background:#fafbfc}
+body tbody tr:hover{background:#fff4eb}
+body tbody td:first-child{background:#fff}
+
+/* Loading */
+body .loading-spinner{border-top-color:var(--heat-2)}
+body .loading-meter>span{background:linear-gradient(90deg,var(--heat-1),var(--heat-2),var(--heat-3))}
+
+@media(max-width:700px){
+  body .shell{padding-top:18px}
+  body .overview-hero{padding:24px}
+  body main.shell>header{padding-left:16px}
+  body .overview-card-title{flex-direction:column;align-items:stretch}
+  body .overview-card-title .map-action-group{flex-wrap:wrap}
+  body .period-pill{white-space:nowrap}
+  body .overview-map{height:440px;min-height:0}
+}
+@media(prefers-reduced-motion:reduce){body .btn,body .pipeline-step{transition:none}}

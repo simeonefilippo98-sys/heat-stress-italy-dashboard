@@ -1,8 +1,8 @@
 (() => {
   "use strict";
 
-  const VERSION = "1.3.0";
-  const UPDATED = "10 October 2026";
+  const VERSION = "1.4.0";
+  const UPDATED = "28 November 2026";
   const PAPER_TITLE = "From climate hazard to economic exposure: occupational heat, productivity losses and adaptation across 103 harmonised Italian territorial units and 821 observed ATECO5 activities";
   const PERIOD_SHORT = ["P1", "P2", "P3", "P4"];
   const PERIOD_DATES = ["2006–2025", "2026–2050", "2051–2075", "2076–2099"];
